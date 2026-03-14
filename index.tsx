@@ -29,7 +29,7 @@ const translations = {
       and: "and",
       date: "JUNE 06, 2026"
     },
-    intro: "From Siuna, Nicaragua and Avon Lake, Ohio, our journeys eventually led us both to Miami. After first connecting through social media in 2021, life quietly prepared us for the moment our paths would finally cross. In 2024, an unexpected encounter brought us together and led to our first date, and from that day our love story truly began. With love in our hearts, we invite you to celebrate the beginning of our forever.",
+    intro: "From Siuna, Nicaragua and Avon Lake, Ohio, our journeys eventually led us both to Miami, Florida. After first connecting through social media in 2021, life quietly prepared us for the moment our paths would finally cross. In 2024, an unexpected encounter brought us together and led to our first date, and from that day our love story truly began. With love in our hearts, we invite you to celebrate the beginning of our forever.",
     locations: {
       title: "Event Locations",
       subtitle: "Where & When",
@@ -81,7 +81,7 @@ const translations = {
       and: "y",
       date: "06 DE JUNIO, 2026"
     },
-    intro: "Desde Siuna, Nicaragua y Avon Lake, Ohio, nuestros caminos finalmente nos llevaron a ambos a Miami. Después de conectarnos por primera vez a través de las redes sociales en 2021, la vida nos preparó silenciosamente para el momento en que nuestros caminos finalmente se cruzarían. En 2024, un encuentro inesperado nos unió y nos llevó a nuestra primera cita, y desde ese día nuestra historia de amor comenzó verdaderamente. Con amor en nuestros corazones, los invitamos a celebrar el comienzo de nuestro para siempre.",
+    intro: "Desde Siuna, Nicaragua y Avon Lake, Ohio, nuestros caminos finalmente nos llevaron a ambos a Miami, Florida. Después de conectarnos por primera vez a través de las redes sociales en 2021, la vida nos preparó silenciosamente para el momento en que nuestros caminos finalmente se cruzarían. En 2024, un encuentro inesperado nos unió y nos llevó a nuestra primera cita, y desde ese día nuestra historia de amor comenzó verdaderamente. Con amor en nuestros corazones, los invitamos a celebrar el comienzo de nuestro para siempre.",
     locations: {
       title: "Lugares del Evento",
       subtitle: "Dónde & Cuándo",
@@ -93,7 +93,7 @@ const translations = {
       viewMap: "Ver en Google Maps",
       bookNow: "RESERVAR BAJO LA BODA DOMINGUEZJEREZ",
       ceremonyIntro: "Nuestra boda iniciará con una ceremonia religiosa para comenzar nuestro matrimonio recibiendo la bendición de Dios. Los niños son bienvenidos a la misa.",
-      receptionIntro: "Queremos celebrar contigo el inicio de nuestra nueva etapa y nos gustaría que disfrutes junto a nosotros esta celebración. Los pequeños pueden quedarse en casa, recordando que no habrá niños en el party.",
+      receptionIntro: "Queremos celebrar el comienzo de nuestro nuevo capítulo contigo. Por mucho que queramos a tus pequeños, nos encantaría que esta fuera una noche especial solo para adultos.",
       hotelIntro: "Si viajas desde fuera, nuestra recomendación de estadía es la siguiente:"
     },
     gifts: {
@@ -352,7 +352,10 @@ const App = () => {
           transition={{ duration: 1.2 }}
         >
           <Heart className="text-wedding-gold mx-auto mb-12" size={32} strokeWidth={1} />
-          <p className="script text-2xl md:text-3xl leading-relaxed text-wedding-gray font-light">
+          <p 
+            className="text-2xl md:text-3xl text-wedding-gray font-light mx-auto max-w-[700px]"
+            style={{ fontFamily: "'Parisienne', cursive", lineHeight: '1.8' }}
+          >
             {t.intro}
           </p>
         </motion.div>
