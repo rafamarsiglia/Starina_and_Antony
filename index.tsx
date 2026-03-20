@@ -53,7 +53,7 @@ const translations = {
       title: "FORMAL ATTIRE",
       subtitle: "DRESS CODE",
       suggestions: "Suggestions: Pastel Tones",
-      blocked: "Blocked Colors",
+      blocked: "Kindly note that we have reserved the following colors. We would be grateful if you could choose an alternative from our suggested palette for your attire.",
       colors: ["Mint", "Light Blue", "Lavender", "Apricot", "Yellow", "Lilac"],
       blockedColors: ["Pink", "White", "Black"]
     },
@@ -105,7 +105,7 @@ const translations = {
       title: "VESTIMENTA FORMAL",
       subtitle: "CÓDIGO DE VESTIMENTA",
       suggestions: "Sugerencias: Tonos Pastel",
-      blocked: "Colores Bloqueados",
+      blocked: "Amablemente, les informamos que hemos reservado los siguientes colores. Les agradeceríamos que pudieran elegir una alternativa dentro de la paleta sugerida para su vestimenta.",
       colors: ["Menta", "Azul Claro", "Lavanda", "Damasco", "Amarillo", "Lila"],
       blockedColors: ["Rosado", "Blanco", "Negro"]
     },
@@ -353,8 +353,8 @@ const App = () => {
         >
           <Heart className="text-wedding-gold mx-auto mb-12" size={32} strokeWidth={1} />
           <p 
-            className="text-2xl md:text-3xl text-wedding-gray font-light mx-auto max-w-[700px]"
-            style={{ fontFamily: "'Parisienne', cursive", lineHeight: '1.8' }}
+            className="text-2xl md:text-3xl text-wedding-gray mx-auto max-w-[700px]"
+            style={{ fontFamily: "'Parisienne', cursive", lineHeight: '1.8', fontStyle: 'normal' }}
           >
             {t.intro}
           </p>
@@ -454,7 +454,9 @@ const App = () => {
             </div>
 
             <div className="pt-10">
-              <p className="serif text-sm uppercase tracking-[0.3em] mb-10 font-bold text-red-800/60">{t.dressCode.blocked}</p>
+              <p className="serif text-base tracking-wide mb-10 font-medium text-red-800/70 max-w-2xl mx-auto px-4">
+                {t.dressCode.blocked}
+              </p>
               <div className="flex justify-center gap-10 md:gap-16">
                 {t.dressCode.blockedColors.map((name, i) => {
                   const colors = ['#FFC0CB', '#FFFFFF', '#000000'];
