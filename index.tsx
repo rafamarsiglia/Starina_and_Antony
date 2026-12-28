@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import ReactDOM from 'react-dom/client';
+import { Analytics } from '@vercel/analytics/react';
 import { motion, useScroll, useTransform, AnimatePresence } from 'motion/react';
 import { 
   MapPin, 
@@ -618,5 +619,10 @@ const App = () => {
 const rootElement = document.getElementById('root');
 if (rootElement) {
   const root = ReactDOM.createRoot(rootElement);
-  root.render(<App />);
+  root.render(
+    <>
+      <App />
+      <Analytics />
+    </>
+  );
 }
