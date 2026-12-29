@@ -117,3 +117,12 @@ html {
 img.w-\[24px\].scale-50.h-auto.object-contain.drop-shadow-md {
     max-height: 80vh;
 }
+
+/* Wax seal entrance: runs in CSS so it does not wait for the JavaScript. */
+@keyframes envelope-enter {
+  from { opacity: 0; transform: scale(0.95); }
+}
+
+.envelope-enter {
+  animation: envelope-enter 1.5s cubic-bezier(0, 0, 0.58, 1);
+}

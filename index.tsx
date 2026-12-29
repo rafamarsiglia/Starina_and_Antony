@@ -18,8 +18,6 @@ import {
 import EnvelopeInvitation from './components/EnvelopeInvitation';
 
 // --- Constants ---
-const HERO_IMAGE = "http://thedominguezjerez.com/wp-content/uploads/2026/01/DSC09176-copia-scaled.webp";
-const LOGO_WHITE = "http://thedominguezjerez.com/wp-content/uploads/2026/02/logo_Starina_Anthony_white.png";
 const RSVP_LINK = "https://thedominguezjerez.com/#rsvp";
 
 // --- Translations ---
@@ -64,7 +62,7 @@ const translations = {
       heading: "Keep the details with you",
       description: "Download the digital version of our invitation to have all location and schedule details handy on your device.",
       download: "Download Invitation",
-      image: "http://thedominguezjerez.com/wp-content/uploads/2026/03/invitacion-espanol-starina_final_english-scaled.webp"
+      image: "https://thedominguezjerez.com/wp-content/uploads/2026/03/invitacion-espanol-starina_final_english-scaled.webp"
     },
     rsvp: {
       title: "Confirm Attendance",
@@ -116,7 +114,7 @@ const translations = {
       heading: "Lleva los detalles contigo",
       description: "Descarga la versión digital de nuestra invitación para tener todos los detalles de locación y horarios a mano.",
       download: "Descargar Invitación",
-      image: "http://thedominguezjerez.com/wp-content/uploads/2026/03/invitacion-espanol-starina_final_espanol-scaled.webp"
+      image: "https://thedominguezjerez.com/wp-content/uploads/2026/03/invitacion-espanol-starina_final_espanol-scaled.webp"
     },
     rsvp: {
       title: "Confirmar Asistencia",
@@ -157,7 +155,8 @@ const LocationCard = ({
   viewMapText,
   actionLink,
   actionText,
-  icon: Icon = MapPin
+  icon: Icon = MapPin,
+  showMap
 }: { 
   type: string; 
   name: string; 
@@ -169,6 +168,7 @@ const LocationCard = ({
   actionLink?: string;
   actionText?: string;
   icon?: any;
+  showMap: boolean;
 }) => (
   <motion.div 
     initial={{ opacity: 0, scale: 0.95 }}
@@ -197,7 +197,8 @@ const LocationCard = ({
 
     <div className="rounded-xl overflow-hidden mb-6 h-48 bg-wedding-light-gray border border-wedding-gold/10">
       <iframe 
-        src={mapSrc} 
+        src={showMap ? mapSrc : undefined}
+        title={`Google Maps: ${name}`}
         width="100%" 
         height="100%" 
         style={{ border: 0 }} 
@@ -235,8 +236,14 @@ const App = () => {
   
   const [isEnvelopeOpen, setIsEnvelopeOpen] = useState(false);
   const [isMainVisible, setIsMainVisible] = useState(false);
+  // The maps stay unloaded until the envelope is opened for the first time.
+  const [mapsReady, setMapsReady] = useState(false);
 
   const t = translations[lang];
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   const handleOpenComplete = () => {
     setIsMainVisible(true);
@@ -250,7 +257,10 @@ const App = () => {
     <div className="min-h-screen bg-wedding-cream selection:bg-wedding-gold selection:text-white">
       <EnvelopeInvitation 
         isOpen={isEnvelopeOpen} 
-        onOpen={() => setIsEnvelopeOpen(true)}
+        onOpen={() => {
+          setIsEnvelopeOpen(true);
+          setMapsReady(true);
+        }}
         onOpenComplete={handleOpenComplete}
       />
 
@@ -303,7 +313,12 @@ const App = () => {
         >
           <div className="absolute inset-0 bg-black/40 z-10" />
           <img 
-            src={HERO_IMAGE} 
+            src="/img/hero-1707.webp"
+            srcSet="/img/hero-828.webp 828w, /img/hero-1200.webp 1200w, /img/hero-1707.webp 1707w"
+            sizes="(max-width: 767px) max(100vw, 67vh), 100vw"
+            width={1707}
+            height={2560}
+            fetchPriority="low"
             alt="Starina & Anthony" 
             className="w-full h-full object-cover md:object-[center_35%]"
             referrerPolicy="no-referrer"
@@ -323,7 +338,12 @@ const App = () => {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1.5, delay: 0.8 }}
-              src={LOGO_WHITE} 
+              src="/img/logo-1024.webp"
+              srcSet="/img/logo-512.webp 512w, /img/logo-1024.webp 1024w"
+              sizes="(max-width: 767px) 256px, 512px"
+              width={1024}
+              height={559}
+              fetchPriority="low"
               alt="Starina & Anthony Logo" 
               className="w-64 md:w-[32rem] h-auto mb-10"
               referrerPolicy="no-referrer"
@@ -384,6 +404,7 @@ const App = () => {
                 mapSrc="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3593.456671424755!2d-80.36940382375823!3d25.75545807735749!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88d9be94f576378d%3A0x889a2729a9972740!2sSt.%20Agatha%20Catholic%20Church!5e0!3m2!1sen!2sus!4v1710000000000!5m2!1sen!2sus"
                 mapLink="https://www.google.com/maps/search/?api=1&query=St.+Agatha+Catholic+Church+1111+SW+107th+Ave+Miami+FL+33174"
                 viewMapText={t.locations.viewMap}
+                showMap={mapsReady}
               />
             </div>
             
@@ -399,6 +420,7 @@ const App = () => {
                 mapSrc="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3592.848834473852!2d-80.2831418237576!3d25.7755580773456!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88d9b9c9f576378d%3A0x889a2729a9972740!2s94th+Aero+Squadron+Restaurant!5e0!3m2!1sen!2sus!4v1710000000000!5m2!1sen!2sus"
                 mapLink="https://www.google.com/maps/search/?api=1&query=94th+Aero+Squadron+Restaurant+1395+NW+57th+Ave+Miami+FL+33126"
                 viewMapText={t.locations.viewMap}
+                showMap={mapsReady}
               />
             </div>
 
@@ -414,6 +436,7 @@ const App = () => {
                 mapSrc="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3592.848834473852!2d-80.2831418237576!3d25.7755580773456!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88d9b9c9f576378d%3A0x889a2729a9972740!2sHilton%20Miami%20Airport%20Blue%20Lagoon!5e0!3m2!1sen!2sus!4v1710000000000!5m2!1sen!2sus"
                 mapLink="https://www.google.com/maps/search/?api=1&query=Hilton+Miami+Airport+Blue+Lagoon+5101+Blue+Lagoon+Dr+Miami+FL+33126"
                 viewMapText={t.locations.viewMap}
+                showMap={mapsReady}
                 actionLink="https://www.hilton.com/en/attend-my-event/miaahhh-idmg-40ea2ceb-a99c-4146-a473-339c560cd9b1/"
                 actionText={t.locations.bookNow}
                 icon={Hotel}
@@ -522,7 +545,12 @@ const App = () => {
             >
               <div className="wedding-card p-6 rounded-2xl border-wedding-gold/20">
                 <img 
-                  src={t.invitation.image} 
+                  src={`/img/invitation-${lang}-1000.webp`}
+                  srcSet={`/img/invitation-${lang}-640.webp 640w, /img/invitation-${lang}-1000.webp 1000w`}
+                  sizes="(max-width: 767px) 80vw, 430px"
+                  width={2560}
+                  height={1428}
+                  loading="lazy"
                   alt="Invitation Preview" 
                   className="w-full h-auto rounded-lg shadow-sm"
                   referrerPolicy="no-referrer"
@@ -616,13 +644,21 @@ const App = () => {
   );
 };
 
-const rootElement = document.getElementById('root');
-if (rootElement) {
-  const root = ReactDOM.createRoot(rootElement);
-  root.render(
-    <>
-      <App />
-      <Analytics />
-    </>
-  );
+export const Root = () => (
+  <>
+    <App />
+    <Analytics />
+  </>
+);
+
+// The build writes the same markup into index.html (scripts/prerender.mjs).
+if (typeof document !== 'undefined') {
+  const rootElement = document.getElementById('root');
+  if (rootElement) {
+    if (rootElement.firstElementChild) {
+      ReactDOM.hydrateRoot(rootElement, <Root />);
+    } else {
+      ReactDOM.createRoot(rootElement).render(<Root />);
+    }
+  }
 }

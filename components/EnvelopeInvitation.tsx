@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 
 interface EnvelopeInvitationProps {
@@ -10,16 +10,15 @@ interface EnvelopeInvitationProps {
 const EnvelopeInvitation: React.FC<EnvelopeInvitationProps> = ({ isOpen, onOpen, onOpenComplete }) => {
   const [status, setStatus] = useState<'closed' | 'pressing' | 'opening' | 'open'>(isOpen ? 'open' : 'closed');
 
-  // Audio refs
-  const crackSound = useMemo(() => {
-    const audio = new Audio("https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3");
-    audio.onerror = () => {}; // Silently handle load errors
-    return audio;
-  }, []);
+  // Created in the browser only: the page is also rendered at build time.
+  const crackSound = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
-    crackSound.volume = 0.2;
-  }, [crackSound]);
+    const audio = new Audio("https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3");
+    audio.onerror = () => {}; // Silently handle load errors
+    audio.volume = 0.2;
+    crackSound.current = audio;
+  }, []);
 
   useEffect(() => {
     if (isOpen && status === 'closed') {
@@ -32,7 +31,7 @@ const EnvelopeInvitation: React.FC<EnvelopeInvitationProps> = ({ isOpen, onOpen,
   const handleOpenSequence = () => {
     setStatus('pressing');
     try {
-      const playPromise = crackSound.play();
+      const playPromise = crackSound.current?.play();
       if (playPromise !== undefined) {
         playPromise.catch(() => {}); // Ignore interaction errors
       }
@@ -75,10 +74,7 @@ const EnvelopeInvitation: React.FC<EnvelopeInvitationProps> = ({ isOpen, onOpen,
       
       {/* Centered Container for Wax Seal */}
       <motion.div 
-        className="relative flex flex-col items-center justify-center gap-6"
-        initial={{ scale: 0.95, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 1.5, ease: "easeOut" }}
+        className="envelope-enter relative flex flex-col items-center justify-center gap-6"
       >
         {/* Wax Seal */}
         <motion.div
@@ -107,7 +103,11 @@ const EnvelopeInvitation: React.FC<EnvelopeInvitationProps> = ({ isOpen, onOpen,
           }}
         >
           <img 
-            src="http://thedominguezjerez.com/wp-content/uploads/2026/03/sello-de-parafina3-scaled.webp"
+            src="/img/seal-1200.webp"
+            srcSet="/img/seal-480.webp 480w, /img/seal-800.webp 800w, /img/seal-1200.webp 1200w, /img/seal-1800.webp 1800w"
+            sizes="min(100vw, 80vh)"
+            style={{ width: 'min(100vw, 80vh, 2560px)', aspectRatio: '1' }}
+            fetchPriority="high"
             alt="Wax Seal"
             className="w-[24px] scale-50 h-auto object-contain drop-shadow-md"
             referrerPolicy="no-referrer"
