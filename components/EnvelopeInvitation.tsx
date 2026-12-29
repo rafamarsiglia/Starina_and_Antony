@@ -14,7 +14,9 @@ const EnvelopeInvitation: React.FC<EnvelopeInvitationProps> = ({ isOpen, onOpen,
   const crackSound = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
-    const audio = new Audio("https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3");
+    const audio = new Audio();
+    audio.preload = 'none'; // only requested when the seal is pressed
+    audio.src = "https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3";
     audio.onerror = () => {}; // Silently handle load errors
     audio.volume = 0.2;
     crackSound.current = audio;
